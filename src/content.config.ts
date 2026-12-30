@@ -20,7 +20,12 @@ const posts = defineCollection({
       description: z.string(),
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
-      timezone: z.string().optional(),
+      hideToc: z.boolean().optional(),
+      // 空字符串视为未设置，使用站点时区。
+      timezone: z
+        .string()
+        .optional()
+        .transform((tz) => tz || undefined),
     }),
 });
 

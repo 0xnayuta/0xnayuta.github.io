@@ -1,0 +1,10 @@
+---
+// 每篇文章都会在分享链接之后、上一篇/下一篇导航之前渲染此文件。
+// 可在此添加评论、订阅表单或作者简介；可通过 `post` 判断是否为特定文章跳过渲染。
+// 此文件归站点所有，主题升级不会覆盖它。
+import type { CollectionEntry } from "astro:content";
+
+export type Props = {
+  post: CollectionEntry<"posts">;
+};
+---

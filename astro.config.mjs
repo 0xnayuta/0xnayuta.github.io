@@ -1,11 +1,15 @@
 // @ts-check
-import { unified } from "@astrojs/markdown-remark";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import { defineConfig, envField, fontProviders } from "astro/config";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
-import remarkToc from "remark-toc";
-import remarkCollapseToc from "./src/utils/remark/remark-collapse-toc";
+import rehypeCallouts from "rehype-callouts";
+import {
+  inlineTocDeprecation,
+  rehypeInlineToc,
+} from "./src/utils/rehypeInlineToc.js";
+import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper.js";
 import {
   transformerNotationDiff,
   transformerNotationHighlight,
@@ -24,14 +28,46 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        config.features.showArchives || !page.endsWith("/archives"),
+        config.features.showArchives || !/\/archives\/?$/.test(page),
     }),
+    inlineTocDeprecation(),
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [
-        remarkToc,
-        [remarkCollapseToc, { test: "Table of contents" }],
+      rehypePlugins: [
+        rehypeHeadingIds,
+        rehypeInlineToc,
+        [
+          rehypeCallouts,
+          {
+            callouts: {
+              note: { title: "注意" },
+              abstract: { title: "摘要" },
+              info: { title: "信息" },
+              todo: { title: "待办" },
+              tip: { title: "提示" },
+              success: { title: "成功" },
+              question: { title: "问题" },
+              warning: { title: "警告" },
+              failure: { title: "失败" },
+              danger: { title: "危险" },
+              bug: { title: "缺陷" },
+              example: { title: "示例" },
+              quote: { title: "引用" },
+            },
+            aliases: {
+              abstract: ["summary", "tldr"],
+              tip: ["hint", "important"],
+              success: ["check", "done"],
+              question: ["help", "faq"],
+              warning: ["attention", "caution"],
+              failure: ["missing", "fail"],
+              danger: ["error"],
+              quote: ["cite"],
+            },
+          },
+        ],
+        rehypeTableWrapper,
       ],
     }),
     shikiConfig: {

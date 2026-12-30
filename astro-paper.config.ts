@@ -17,7 +17,6 @@ export default defineAstroPaperConfig({
   posts: {
     perPage: 5,
     perIndex: 5,
-    scheduledPostMargin: 15 * 60 * 1000,
   },
   features: {
     lightAndDarkMode: true,
@@ -29,6 +28,7 @@ export default defineAstroPaperConfig({
       url: "https://github.com/0xnayuta/0xnayuta.github.io/edit/main/",
     },
     search: "pagefind",
+    toc: true,
   },
   socials: [
     { name: "github", url: "https://github.com/0xnayuta" },

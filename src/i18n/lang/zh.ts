@@ -17,6 +17,10 @@ export default {
     sharePostViaEmail: "通过邮件分享",
     tagLabel: "标签",
     backToTop: "回到顶部",
+    tableOfContents: "目录",
+    zoomImage: "放大图片",
+    imagePreview: "图片预览",
+    closeImagePreview: "关闭图片预览",
     goBack: "返回",
     editPage: "编辑文章",
     previousPost: "上一篇",
@@ -62,6 +66,7 @@ export default {
   },
   a11y: {
     skipToContent: "跳转到正文",
+    skipTableOfContents: "跳过目录",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
     toggleTheme: "切换主题",
@@ -76,10 +81,6 @@ export default {
     repository: "Sakana Widget 原始仓库",
     hide: "收起 Sakana 小组件",
     show: "展开 Sakana 小组件",
-  },
-  toc: {
-    title: "目录",
-    copyLink: "复制链接",
   },
   notFound: {
     title: "404 Not Found",

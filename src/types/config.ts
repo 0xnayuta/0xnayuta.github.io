@@ -30,11 +30,6 @@ interface PostsConfig {
   perPage?: number;
   /** Posts shown on the index/home page */
   perIndex?: number;
-  /**
-   * Scheduled posts within this window (ms) of their pubDatetime
-   * are shown as published. Defaults to 15 minutes.
-   */
-  scheduledPostMargin?: number;
 }
 
 interface FeaturesConfig {
@@ -63,6 +58,12 @@ interface FeaturesConfig {
    * Set to false to disable search entirely.
    */
   search?: "pagefind" | false;
+  /**
+   * 在有 2 个及以上 h2/h3 标题的文章中显示目录：宽屏显示在文章右侧，
+   * 窄屏通过浮动按钮打开。默认启用；可在单篇文章 frontmatter 用
+   * `hideToc: true` 关闭。
+   */
+  toc?: boolean;
 }
 
 interface SocialLink {

@@ -31,6 +31,13 @@ const structuredData = {
     },
   ],
 };
+
+// JSON.stringify 不会转义 `<`，标题中的 `</script>` 会提前结束 ld+json 块；
+// `\u003c` 可被 JSON 解析器还原为 `<`。
+const structuredDataJson = JSON.stringify(structuredData).replace(
+  /</g,
+  "\\u003c",
+);
 ---
 
 <Layout {title} {description} {ogImage} {canonicalURL}>
@@ -54,7 +61,7 @@ const structuredData = {
     <script
       type="application/ld+json"
       is:inline
-      set:html={JSON.stringify(structuredData)}
+      set:html={structuredDataJson}
     ></script>
   </Fragment>
 
