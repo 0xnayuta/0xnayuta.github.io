@@ -15,6 +15,10 @@ export interface UIStrings {
     sharePostViaEmail: string;
     tagLabel: string;
     backToTop: string;
+    tableOfContents: string;
+    zoomImage: string;
+    imagePreview: string;
+    closeImagePreview: string;
     goBack: string;
     editPage: string;
     previousPost: string;
@@ -59,6 +63,7 @@ export interface UIStrings {
   };
   a11y: {
     skipToContent: string;
+    skipTableOfContents: string;
     openMenu: string;
     closeMenu: string;
     toggleTheme: string;
@@ -73,10 +78,6 @@ export interface UIStrings {
     repository: string;
     hide: string;
     show: string;
-  };
-  toc: {
-    title: string;
-    copyLink: string;
   };
   notFound: {
     title: string;

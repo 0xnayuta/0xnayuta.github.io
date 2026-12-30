@@ -29,6 +29,7 @@ export default defineAstroPaperConfig({
       url: "https://github.com/0xnayuta/0xnayuta.github.io/edit/main/",
     },
     search: "pagefind",
+    toc: true,
   },
   socials: [
     { name: "github", url: "https://github.com/0xnayuta" },

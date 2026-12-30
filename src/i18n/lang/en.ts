@@ -17,6 +17,10 @@ export default {
     sharePostViaEmail: "Share this post via email",
     tagLabel: "Tags",
     backToTop: "Back to top",
+    tableOfContents: "Table of contents",
+    zoomImage: "Zoom image",
+    imagePreview: "Image preview",
+    closeImagePreview: "Close image preview",
     goBack: "Go back",
     editPage: "Edit page",
     previousPost: "Previous Post",
@@ -62,6 +66,7 @@ export default {
   },
   a11y: {
     skipToContent: "Skip to content",
+    skipTableOfContents: "Skip table of contents",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     toggleTheme: "Toggle theme",
@@ -76,10 +81,6 @@ export default {
     repository: "Original Sakana Widget repository",
     hide: "Collapse Sakana widget",
     show: "Expand Sakana widget",
-  },
-  toc: {
-    title: "Contents",
-    copyLink: "Copy link",
   },
   notFound: {
     title: "404 Not Found",

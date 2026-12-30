@@ -1,11 +1,13 @@
 // @ts-check
-import { unified } from "@astrojs/markdown-remark";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import { defineConfig, envField, fontProviders } from "astro/config";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
-import remarkToc from "remark-toc";
-import remarkCollapseToc from "./src/utils/remark/remark-collapse-toc";
+import {
+  inlineTocDeprecation,
+  rehypeInlineToc,
+} from "./src/utils/rehypeInlineToc.js";
 import {
   transformerNotationDiff,
   transformerNotationHighlight,
@@ -26,13 +28,11 @@ export default defineConfig({
       filter: (page) =>
         config.features.showArchives || !page.endsWith("/archives"),
     }),
+    inlineTocDeprecation(),
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [
-        remarkToc,
-        [remarkCollapseToc, { test: "Table of contents" }],
-      ],
+      rehypePlugins: [rehypeHeadingIds, rehypeInlineToc],
     }),
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes
