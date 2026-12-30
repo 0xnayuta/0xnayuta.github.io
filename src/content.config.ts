@@ -21,7 +21,11 @@ const posts = defineCollection({
       canonicalURL: z.string().optional(),
       hideEditPost: z.boolean().optional(),
       hideToc: z.boolean().optional(),
-      timezone: z.string().optional(),
+      // 空字符串视为未设置，使用站点时区。
+      timezone: z
+        .string()
+        .optional()
+        .transform((tz) => tz || undefined),
     }),
 });
 

@@ -8,6 +8,7 @@ import {
   inlineTocDeprecation,
   rehypeInlineToc,
 } from "./src/utils/rehypeInlineToc.js";
+import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper.js";
 import {
   transformerNotationDiff,
   transformerNotationHighlight,
@@ -26,13 +27,13 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        config.features.showArchives || !page.endsWith("/archives"),
+        config.features.showArchives || !/\/archives\/?$/.test(page),
     }),
     inlineTocDeprecation(),
   ],
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeHeadingIds, rehypeInlineToc],
+      rehypePlugins: [rehypeHeadingIds, rehypeInlineToc, rehypeTableWrapper],
     }),
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes

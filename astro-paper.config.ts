@@ -17,7 +17,6 @@ export default defineAstroPaperConfig({
   posts: {
     perPage: 5,
     perIndex: 5,
-    scheduledPostMargin: 15 * 60 * 1000,
   },
   features: {
     lightAndDarkMode: true,
