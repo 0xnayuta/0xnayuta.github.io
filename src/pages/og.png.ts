@@ -41,6 +41,8 @@ export const GET: APIRoute = async (context) => {
                 border: "4px solid #000",
                 background: "#ecebeb",
                 opacity: "0.9",
+                // 新版 satori 默认 static 定位，需显式将装饰层置于内容下方
+                zIndex: -1,
                 borderRadius: "4px",
                 display: "flex",
                 justifyContent: "center",
