@@ -37,10 +37,10 @@ export const transformerFileName = ({
 
     if (!file) return;
 
-    // Add additional margin to code block
+    // 为代码块增加额外上边距与内边距，避免文件名标签遮住代码
     this.addClassToHast(
       node,
-      `mt-8 ${style === "v1" ? "rounded-tl-none" : ""}`,
+      `mt-8 pt-4.5 ${style === "v1" ? "rounded-tl-none" : ""}`,
     );
 
     // Add file name to code block

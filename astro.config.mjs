@@ -4,6 +4,7 @@ import { defineConfig, envField, fontProviders } from "astro/config";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import rehypeCallouts from "rehype-callouts";
 import {
   inlineTocDeprecation,
   rehypeInlineToc,
@@ -33,7 +34,41 @@ export default defineConfig({
   ],
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeHeadingIds, rehypeInlineToc, rehypeTableWrapper],
+      rehypePlugins: [
+        rehypeHeadingIds,
+        rehypeInlineToc,
+        [
+          rehypeCallouts,
+          {
+            callouts: {
+              note: { title: "注意" },
+              abstract: { title: "摘要" },
+              info: { title: "信息" },
+              todo: { title: "待办" },
+              tip: { title: "提示" },
+              success: { title: "成功" },
+              question: { title: "问题" },
+              warning: { title: "警告" },
+              failure: { title: "失败" },
+              danger: { title: "危险" },
+              bug: { title: "缺陷" },
+              example: { title: "示例" },
+              quote: { title: "引用" },
+            },
+            aliases: {
+              abstract: ["summary", "tldr"],
+              tip: ["hint", "important"],
+              success: ["check", "done"],
+              question: ["help", "faq"],
+              warning: ["attention", "caution"],
+              failure: ["missing", "fail"],
+              danger: ["error"],
+              quote: ["cite"],
+            },
+          },
+        ],
+        rehypeTableWrapper,
+      ],
     }),
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes
